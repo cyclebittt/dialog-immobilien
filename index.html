@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dialog Immobilien GmbH — Bauträger am Bayerischen Untermain</title>
+<meta name="description" content="Schlüsselfertige Mehrfamilienhäuser im Bayerischen Untermain und Rhein-Main-Gebiet. Eigene Projektentwicklung seit 2009. Ankauf von Grundstücken und Bestandsimmobilien." />
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --bg-alt: #F2EFE9;
+    --text: #15181C;
+    --text-muted: #5B6068;
+    --border: #E2DED5;
+    --accent: #2F3E46;
+    --accent-soft: #3F525B;
+    --highlight: #84A98C;
+    --max: 1120px;
+    --radius: 4px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Georgia", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--text); text-decoration: none; border-bottom: 1px solid currentColor; transition: opacity .15s; }
+  a:hover { opacity: 0.65; }
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; color: var(--text); letter-spacing: -0.01em; margin: 0 0 .6em; }
+  h1 { font-size: clamp(2.1rem, 4.8vw, 3.2rem); line-height: 1.15; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.25; }
+  h3 { font-size: 1.1rem; line-height: 1.35; }
+  p { margin: 0 0 1em; color: var(--text-muted); }
+  p.lead { color: var(--text); font-size: 1.18rem; line-height: 1.55; max-width: 58ch; }
+  small { color: var(--text-muted); }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  /* nav */
+  header.site {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .brand {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    border: none;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-family: var(--font-sans);
+  }
+  .nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .nav ul a {
+    border: none;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .nav ul a:hover { color: var(--text); opacity: 1; }
+  .nav .nav-cta {
+    border: 1px solid var(--text);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 760px) {
+    .nav ul { display: none; }
+  }
+
+  /* hero */
+  section.hero {
+    padding: 90px 0 70px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 2rem; }
+  .btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 1px solid var(--text);
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.95rem;
+    border-radius: var(--radius);
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: 0.85; border-bottom-color: var(--text); }
+  .btn.secondary {
+    background: transparent;
+    color: var(--text);
+  }
+  .hero-figure {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(180deg, #D4CFC2 0%, #B4AE9C 100%);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-figure::after {
+    content: "Foto: aktuelles Referenzobjekt";
+    position: absolute;
+    inset: auto 0 18px 0;
+    text-align: center;
+    color: rgba(21,24,28,0.55);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 880px) {
+    .hero .grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-figure { aspect-ratio: 5 / 4; }
+  }
+
+  /* trust strip */
+  section.trust {
+    background: var(--bg-alt);
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .trust-row .num {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .trust-row .lbl {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  @media (max-width: 720px) {
+    .trust-row { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+  }
+
+  /* section base */
+  section.block {
+    padding: 90px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head {
+    max-width: 62ch;
+    margin: 0 0 3.5rem;
+  }
+
+  /* services */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service {
+    background: var(--bg);
+    padding: 36px 32px;
+  }
+  .service h3 { margin-bottom: 12px; }
+  .service .meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) {
+    .services { grid-template-columns: 1fr; }
+  }
+
+  /* references */
+  .ref-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .ref {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: var(--radius);
+  }
+  .ref .img {
+    aspect-ratio: 4 / 3;
+    background: #D4CFC2;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .ref .img::after {
+    content: attr(data-label);
+    position: absolute;
+    inset: auto 12px 10px;
+    color: rgba(21,24,28,0.55);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ref h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .ref .loc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
+  .ref dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .ref dt { color: var(--text-muted); }
+  .ref dd { margin: 0; }
+  @media (max-width: 880px) {
+    .ref-list { grid-template-columns: 1fr; }
+  }
+
+  /* process */
+  .process {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .step {
+    background: var(--bg);
+    padding: 28px 22px;
+  }
+  .step .n {
+    font-family: var(--font-serif);
+    color: var(--accent);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .step h3 { font-size: 1rem; margin-bottom: 8px; }
+  .step p { font-size: 0.92rem; margin: 0; }
+  @media (max-width: 880px) {
+    .process { grid-template-columns: 1fr; }
+  }
+
+  /* about */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .about-photo {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(180deg, #D4CFC2 0%, #B4AE9C 100%);
+    border-radius: var(--radius);
+    position: relative;
+  }
+  .about-photo::after {
+    content: "Ümit Özates · Geschäftsführer";
+    position: absolute;
+    inset: auto 0 18px 0;
+    text-align: center;
+    color: rgba(21,24,28,0.55);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .about-grid dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 22px 0 0;
+    font-size: 0.95rem;
+  }
+  .about-grid dt { color: var(--text-muted); }
+  .about-grid dd { margin: 0; }
+  @media (max-width: 880px) {
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-photo { aspect-ratio: 5/4; max-width: 360px; }
+  }
+
+  /* faq */
+  .faq details {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+  }
+  .faq details:first-child { border-top: 1px solid var(--border); }
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p {
+    margin: 14px 0 0;
+    max-width: 68ch;
+  }
+
+  /* contact */
+  section.contact {
+    background: var(--bg-alt);
+    padding: 90px 0;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+  }
+  .contact .channel {
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  .contact .channel strong {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .contact .channel a { font-size: 1.05rem; }
+  form {
+    display: grid;
+    gap: 18px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .checkbox-row {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .checkbox-row input { width: auto; margin-top: 4px; }
+  .form-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .form-success {
+    display: none;
+    background: var(--bg);
+    border: 1px solid var(--highlight);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 880px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* footer */
+  footer {
+    background: var(--text);
+    color: #C9C4B6;
+    padding: 56px 0 28px;
+    font-size: 0.92rem;
+  }
+  footer a { color: #E2DED1; border-bottom-color: rgba(226,222,209,0.3); }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 36px;
+    margin-bottom: 42px;
+  }
+  footer h4 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FAFAF7;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  footer ul {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .footer-bottom {
+    border-top: 1px solid rgba(226,222,209,0.15);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: rgba(201,196,182,0.7);
+  }
+  @media (max-width: 880px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="#top">
+      Dialog Immobilien
+      <small>GmbH · Erlenbach a. Main</small>
+    </a>
+    <ul>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#prozess">Prozess</a></li>
+      <li><a href="#fuehrung">Geschäftsführung</a></li>
+      <li><a href="#faq">Fragen</a></li>
+    </ul>
+    <a href="#kontakt" class="nav-cta">Kontakt aufnehmen</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <span class="eyebrow">Bauträger · seit 2009 am Bayerischen Untermain</span>
+          <h1>Wir entwickeln und bauen <span class="accent">Mehrfamilienhäuser</span>, die ihren Wert über Jahrzehnte halten.</h1>
+          <p class="lead">
+            Eigene Projektentwicklung, schlüsselfertige Realisierung, langfristige Käuferbetreuung.
+            Vom Grundstück bis zur Übergabe in einer Hand — in Erlenbach, Aschaffenburg, Offenbach und dem Rhein-Main-Gebiet.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontakt?anliegen=kauf" class="btn">Wohnung suchen</a>
+            <a href="#kontakt?anliegen=verkauf" class="btn secondary">Grundstück verkaufen</a>
+          </div>
+        </div>
+        <div class="hero-figure"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="container">
+      <div class="trust-row">
+        <div>
+          <div class="num">17</div>
+          <div class="lbl">Jahre aktive Projektentwicklung am Untermain</div>
+        </div>
+        <div>
+          <div class="num">11</div>
+          <div class="lbl">fertiggestellte Bauvorhaben mit 120+ Wohneinheiten</div>
+        </div>
+        <div>
+          <div class="num">63 906</div>
+          <div class="lbl">Hauptsitz in Erlenbach a. Main, Bayerischer Untermain</div>
+        </div>
+        <div>
+          <div class="num">100 %</div>
+          <div class="lbl">Realisierung mit regionalen Meisterbetrieben</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="block" id="leistungen">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Leistungsfelder</span>
+        <h2>Vier klar abgegrenzte Aufgaben, die wir komplett übernehmen.</h2>
+        <p>Wir bündeln die Schritte, die bei klassischer Vergabe an Architekt, Generalunternehmer und Vertrieb getrennt wären. Das reduziert Schnittstellen und macht Verantwortlichkeit eindeutig.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <div class="meta">01 — Projektentwicklung</div>
+          <h3>Grundstücksprüfung und Konzeption</h3>
+          <p>Wir prüfen Standort, Baurecht, Wirtschaftlichkeit und Marktnachfrage. Das Ergebnis ist eine belastbare Entscheidungsgrundlage — auch dann, wenn ein Projekt nach Prüfung nicht realisiert wird.</p>
+        </div>
+        <div class="service">
+          <div class="meta">02 — Realisierung</div>
+          <h3>Schlüsselfertiger Wohnungsbau</h3>
+          <p>Massivbau mit regionalen Meisterbetrieben. Festpreis, klare Termine, definierte Ausstattungsstufen. Bemusterung in eigenen Räumen mit unabhängiger Begleitung.</p>
+        </div>
+        <div class="service">
+          <div class="meta">03 — Ankauf</div>
+          <h3>Grundstücke und Bestandsobjekte</h3>
+          <p>Wir kaufen unbebaute und bebaute Grundstücke im Bayerischen Untermain und im Rhein-Main-Gebiet. Erste Indikation innerhalb von zehn Werktagen, schriftliches Angebot nach Vor-Ort-Termin.</p>
+        </div>
+        <div class="service">
+          <div class="meta">04 — Käuferbetreuung</div>
+          <h3>Bemusterung, Übergabe, Gewährleistung</h3>
+          <p>Vom Reservierungsvertrag bis zur fünfjährigen Gewährleistungsbegleitung steht ein fester Ansprechpartner zur Verfügung. Alle Sonderwunsch-Kostenangebote schriftlich vor Beauftragung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJEKTE -->
+  <section class="block" id="projekte">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Realisierte Projekte</span>
+        <h2>Ausgewählte Referenzen aus den letzten Bauphasen.</h2>
+        <p>Alle Objekte fertiggestellt und übergeben. Besichtigung im Bestand auf Anfrage, in Abstimmung mit den Eigentümern.</p>
+      </div>
+      <div class="ref-list">
+        <article class="ref">
+          <div class="img" data-label="Foto: Außenansicht"></div>
+          <h3>Goerdeler Palais</h3>
+          <div class="loc">Goerdelerstraße 23 · 63071 Offenbach</div>
+          <dl>
+            <dt>Objekt</dt><dd>18 Wohneinheiten mit Tiefgarage</dd>
+            <dt>Flächen</dt><dd>48 – 121 m²</dd>
+            <dt>Fertigstellung</dt><dd>Q3 2022</dd>
+          </dl>
+        </article>
+        <article class="ref">
+          <div class="img" data-label="Foto: Außenansicht"></div>
+          <h3>Smart Living Lämmerspiel</h3>
+          <div class="loc">Robert-Koch-Straße 6 · 63165 Mühlheim a. Main</div>
+          <dl>
+            <dt>Objekt</dt><dd>3 Mehrfamilienhäuser, 26 Wohneinheiten</dd>
+            <dt>Flächen</dt><dd>58 – 105 m²</dd>
+            <dt>Fertigstellung</dt><dd>Q1 2022</dd>
+          </dl>
+        </article>
+        <article class="ref">
+          <div class="img" data-label="Foto: Außenansicht"></div>
+          <h3>Smart Living Bieber</h3>
+          <div class="loc">Willi-Bauer-Straße 9 · 63073 Offenbach</div>
+          <dl>
+            <dt>Objekt</dt><dd>8 Wohneinheiten mit Tiefgarage</dd>
+            <dt>Flächen</dt><dd>74 – 92 m²</dd>
+            <dt>Fertigstellung</dt><dd>Q4 2020</dd>
+          </dl>
+        </article>
+        <article class="ref">
+          <div class="img" data-label="Foto: Außenansicht"></div>
+          <h3>Wohnen am Bleichplatz</h3>
+          <div class="loc">Bleichstraße 26 · 63065 Offenbach</div>
+          <dl>
+            <dt>Objekt</dt><dd>2 Häuser, 11 Wohneinheiten und Ladengeschäft</dd>
+            <dt>Flächen</dt><dd>47 – 100 m²</dd>
+            <dt>Fertigstellung</dt><dd>Q4 2019</dd>
+          </dl>
+        </article>
+        <article class="ref">
+          <div class="img" data-label="Foto: Außenansicht"></div>
+          <h3>Pfützenäcker 19a/19b</h3>
+          <div class="loc">63906 Erlenbach a. Main</div>
+          <dl>
+            <dt>Objekt</dt><dd>15 Wohneinheiten</dd>
+            <dt>Flächen</dt><dd>56 – 104 m²</dd>
+            <dt>Fertigstellung</dt><dd>Q1 2018</dd>
+          </dl>
+        </article>
+        <article class="ref">
+          <div class="img" data-label="Foto: Außenansicht"></div>
+          <h3>Gerhard-Dittel-Straße 1</h3>
+          <div class="loc">63906 Erlenbach a. Main</div>
+          <dl>
+            <dt>Objekt</dt><dd>9 Wohneinheiten</dd>
+            <dt>Flächen</dt><dd>61 – 114 m²</dd>
+            <dt>Fertigstellung</dt><dd>Q1 2016</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROZESS -->
+  <section class="block" id="prozess">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Prozess für Käufer</span>
+        <h2>Wie aus einer Erstanfrage eine bezugsfertige Wohnung wird.</h2>
+        <p>Fünf Schritte, jeweils mit klarem Ergebnis und schriftlicher Dokumentation. Sie behalten die Entscheidung in jedem Schritt.</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <span class="n">01</span>
+          <h3>Erstgespräch</h3>
+          <p>Unverbindlich, vor Ort oder per Video. Klärung von Bedarfen, Budget und Lagepräferenz. Dauer etwa 45 Minuten.</p>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <h3>Reservierung</h3>
+          <p>Schriftliche Reservierung einer Einheit für 14 Tage. Aushändigung aller Pläne, Baubeschreibung und Kostenaufstellung.</p>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <h3>Beurkundung</h3>
+          <p>Notartermin in Erlenbach oder Aschaffenburg. Vertragsentwurf zwei Wochen vorher zur Prüfung.</p>
+        </div>
+        <div class="step">
+          <span class="n">04</span>
+          <h3>Bemusterung & Bau</h3>
+          <p>Auswahl der Ausstattung in unseren Räumen. Bautenstandsberichte alle vier Wochen, fester Ansprechpartner für Sonderwünsche.</p>
+        </div>
+        <div class="step">
+          <span class="n">05</span>
+          <h3>Übergabe & Gewährleistung</h3>
+          <p>Übergabe mit Protokoll, Schlüsselsatz und Einweisung. Fünf Jahre Gewährleistungsbegleitung durch denselben Ansprechpartner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FÜHRUNG -->
+  <section class="block" id="fuehrung">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Geschäftsführung</span>
+        <h2>Verantwortung in einer Person.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo"></div>
+        <div>
+          <h3 style="font-size: 1.5rem;">Ümit Özates</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.4em;">Geschäftsführer · Gesellschafter</p>
+          <p>Ümit Özates verantwortet seit Gründung der Dialog Immobilien GmbH die operative Geschäftsführung. Sein Hintergrund liegt in der Bau- und Projektentwicklung im Rhein-Main-Gebiet; er führt das Unternehmen mit einem festen Team aus Architekten und Bauleitern sowie einem über Jahre gewachsenen Netz regionaler Meisterbetriebe.</p>
+          <p>Bei Erstgesprächen und Übergaben ist er regelmäßig persönlich anwesend. Wer in der Bauphase einen Anruf braucht, erreicht ihn direkt.</p>
+          <dl>
+            <dt>Direkt</dt><dd><a href="tel:+499372949494">+49 9372 949494</a></dd>
+            <dt>E-Mail</dt><dd><a href="mailto:oezates@d-grp.de">oezates@d-grp.de</a></dd>
+            <dt>Mitgliedschaften</dt><dd>BFW Landesverband · IHK Aschaffenburg</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Häufige Fragen</span>
+        <h2>Was Käufer und Verkäufer typischerweise zuerst wissen wollen.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Wie lange dauert es vom Erstkontakt bis zur Bezugsfertigkeit?</summary>
+          <p>Bei laufenden Projekten liegt die Spanne zwischen Reservierung und Übergabe typischerweise bei zwölf bis 24 Monaten, abhängig von Bauphase und individueller Ausstattung. Bei Projekten in Vorbereitung 24 bis 36 Monate. Ein konkretes Zeitfenster halten wir im Reservierungsvertrag schriftlich fest.</p>
+        </details>
+        <details>
+          <summary>Wie läuft der Ankauf eines Grundstücks im Detail ab?</summary>
+          <p>Schritt eins ist ein telefonisches Vorgespräch zur Einschätzung. Schritt zwei ein Termin vor Ort und die Sichtung vorhandener Unterlagen (Grundbuch, Lageplan, ggf. Baurecht). Schritt drei ein schriftliches, kaufpreisindikatives Angebot mit Zahlungsmodalitäten innerhalb von zehn Werktagen. Schritt vier der notarielle Vertrag. Wir treten in jeder Phase ohne externe Makler auf.</p>
+        </details>
+        <details>
+          <summary>Welche Sicherheiten gibt es während der Bauphase?</summary>
+          <p>Wir bauen nach Makler- und Bauträgerverordnung (MaBV) mit den dort vorgesehenen Ratenstufen. Die Zahlungen erfolgen baufortschrittsgebunden. Während der Bauphase erhalten Sie alle vier Wochen einen schriftlichen Statusbericht. Die Gewährleistung beträgt fünf Jahre ab Übergabe.</p>
+        </details>
+        <details>
+          <summary>Sind Sonderwünsche bei der Ausstattung möglich?</summary>
+          <p>Ja, im Rahmen der baulichen Möglichkeiten. Jede Änderung wird vor Beauftragung schriftlich kalkuliert und freigegeben. Der späteste Zeitpunkt für Änderungen ergibt sich aus dem jeweiligen Gewerk und wird zu Bemusterungsbeginn kommuniziert.</p>
+        </details>
+        <details>
+          <summary>Kann ich ein fertiggestelltes Objekt besichtigen?</summary>
+          <p>Ja. Wir vermitteln Besichtigungstermine in unseren übergebenen Referenzen, sofern die jeweiligen Eigentümer einverstanden sind. Die Terminkoordination übernimmt unser Vertrieb.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Kontakt</span>
+          <h2>Zwei Wege, je nach Anliegen.</h2>
+          <p>Bitte wählen Sie rechts, ob Sie Wohnungssuchender, Grundstücksverkäufer oder Investor sind. Sie erhalten innerhalb eines Werktages eine Antwort mit Vorschlag für ein Erstgespräch.</p>
+
+          <div class="channel">
+            <strong>Telefon</strong>
+            <a href="tel:+499372949494">+49 9372 949494</a>
+            <p class="form-note" style="margin-top: 6px;">Mo – Fr · 09:00 – 17:00</p>
+          </div>
+          <div class="channel">
+            <strong>E-Mail</strong>
+            <a href="mailto:info@d-grp.de">info@d-grp.de</a>
+          </div>
+          <div class="channel">
+            <strong>Anschrift</strong>
+            <span>Dialog Immobilien GmbH<br />Elsenfelder Straße 32<br />63906 Erlenbach a. Main</span>
+          </div>
+        </div>
+
+        <div>
+          <form id="contact-form" action="https://formspree.io/f/info@d-grp.de" method="POST">
+            <div>
+              <label for="anliegen">Mein Anliegen</label>
+              <select id="anliegen" name="anliegen">
+                <option value="kauf">Ich suche eine Wohnung</option>
+                <option value="verkauf">Ich möchte ein Grundstück verkaufen</option>
+                <option value="investor">Ich frage als Investor an</option>
+                <option value="sonst">Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div>
+                <label for="mail">E-Mail</label>
+                <input type="email" id="mail" name="mail" required />
+              </div>
+            </div>
+            <div>
+              <label for="tel">Telefon (optional)</label>
+              <input type="tel" id="tel" name="tel" />
+            </div>
+            <div>
+              <label for="msg">Worum geht es?</label>
+              <textarea id="msg" name="msg" rows="4" placeholder="Stichpunkte genügen — wir rufen zur Klärung zurück."></textarea>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="ds" required />
+              <label for="ds" style="text-transform: none; letter-spacing: 0; color: var(--text-muted); font-size: 0.85rem; margin: 0;">
+                Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Beantwortung dieser Anfrage einverstanden.
+              </label>
+            </div>
+            <div>
+              <button class="btn" type="submit">Anfrage senden</button>
+            </div>
+            <p class="form-note">Antwort innerhalb eines Werktages. Bei dringenden Anliegen bitte telefonisch.</p>
+          </form>
+          <div class="form-success" id="form-success">
+            <strong>Vielen Dank für Ihre Anfrage.</strong><br />
+            Wir melden uns innerhalb eines Werktages bei Ihnen.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    function preselect() {
+      var hash = window.location.hash || '';
+      var match = hash.match(/anliegen=([a-z]+)/i);
+      if (!match) return;
+      var sel = document.getElementById('anliegen');
+      if (sel) {
+        var val = match[1].toLowerCase();
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === val) { sel.selectedIndex = i; break; }
+        }
+        var k = document.getElementById('kontakt');
+        if (k && /^#kontakt/.test(hash)) k.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    document.addEventListener('DOMContentLoaded', preselect);
+    window.addEventListener('hashchange', preselect);
+
+    var form = document.getElementById('contact-form');
+    var success = document.getElementById('form-success');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = new FormData(form);
+        fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+          .then(function (r) {
+            if (r.ok) { form.style.display = 'none'; success.style.display = 'block'; }
+          })
+          .catch(function () {});
+      });
+    }
+  })();
+</script>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="font-family: var(--font-serif); font-size: 1.3rem; color: #FAFAF7; margin-bottom: 8px;">Dialog Immobilien GmbH</div>
+        <p style="color: rgba(201,196,182,0.75);">Bauträger und Projektentwickler am Bayerischen Untermain. Eigene Grundstücke, schlüsselfertige Realisierung, langfristige Begleitung.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="tel:+499372949494">+49 9372 949494</a></li>
+          <li><a href="mailto:info@d-grp.de">info@d-grp.de</a></li>
+          <li>Elsenfelder Str. 32<br />63906 Erlenbach a. M.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#projekte">Projekte</a></li>
+          <li><a href="#prozess">Prozess</a></li>
+          <li><a href="#fuehrung">Geschäftsführung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">Cookie-Einstellungen</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dialog Immobilien GmbH</span>
+      <span>USt-IdNr. DE… · HRB Aschaffenburg …</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
