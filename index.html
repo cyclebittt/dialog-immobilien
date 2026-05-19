@@ -12,9 +12,10 @@
     --text: #15181C;
     --text-muted: #5B6068;
     --border: #E2DED5;
-    --accent: #2F3E46;
-    --accent-soft: #3F525B;
-    --highlight: #84A98C;
+    --accent: #CC0000;
+    --accent-dark: #A30000;
+    --accent-soft: #E8E8E8;
+    --highlight: #CC0000;
     --max: 1120px;
     --radius: 4px;
     --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -67,20 +68,12 @@
     margin: 0 auto;
   }
   .brand {
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
     border: none;
+    display: flex;
+    align-items: center;
+    line-height: 1;
   }
-  .brand small {
-    display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 2px;
-    font-family: var(--font-sans);
-  }
+  .brand:hover { opacity: 0.85; }
   .nav ul {
     display: flex;
     gap: 28px;
@@ -94,10 +87,16 @@
   }
   .nav ul a:hover { color: var(--text); opacity: 1; }
   .nav .nav-cta {
-    border: 1px solid var(--text);
-    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 18px;
     font-size: 0.9rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: background .15s, border-color .15s;
   }
+  .nav .nav-cta:hover { background: var(--accent-dark); border-color: var(--accent-dark); opacity: 1; }
   @media (max-width: 760px) {
     .nav ul { display: none; }
   }
@@ -118,18 +117,22 @@
   .btn {
     display: inline-block;
     padding: 13px 22px;
-    border: 1px solid var(--text);
-    background: var(--text);
-    color: var(--bg);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
     font-size: 0.95rem;
     border-radius: var(--radius);
-    transition: opacity .15s;
+    transition: background .15s, border-color .15s;
+    font-weight: 500;
+    letter-spacing: 0.01em;
   }
-  .btn:hover { opacity: 0.85; border-bottom-color: var(--text); }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); opacity: 1; border-bottom-color: var(--accent-dark); }
   .btn.secondary {
     background: transparent;
     color: var(--text);
+    border-color: var(--text);
   }
+  .btn.secondary:hover { background: var(--text); color: #fff; border-color: var(--text); }
   .hero-figure {
     aspect-ratio: 4 / 5;
     background: linear-gradient(180deg, #D4CFC2 0%, #B4AE9C 100%);
@@ -166,7 +169,7 @@
   .trust-row .num {
     font-family: var(--font-serif);
     font-size: 2.25rem;
-    color: var(--text);
+    color: var(--accent);
     line-height: 1;
     margin-bottom: 6px;
   }
@@ -203,10 +206,11 @@
   }
   .service h3 { margin-bottom: 12px; }
   .service .meta {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-size: 0.82rem;
+    color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
+    font-weight: 600;
     margin-bottom: 14px;
   }
   @media (max-width: 720px) {
@@ -269,9 +273,11 @@
     padding: 28px 22px;
   }
   .step .n {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     color: var(--accent);
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     margin-bottom: 12px;
     display: block;
   }
@@ -338,7 +344,9 @@
     content: "+";
     color: var(--accent);
     font-size: 1.4rem;
+    font-weight: 300;
     line-height: 1;
+    flex-shrink: 0;
   }
   .faq details[open] summary::after { content: "–"; }
   .faq details p {
@@ -476,9 +484,28 @@
 
 <header class="site">
   <div class="nav">
-    <a class="brand" href="#top">
-      Dialog Immobilien
-      <small>GmbH · Erlenbach a. Main</small>
+    <a class="brand" href="#top" aria-label="Dialog Immobilien GmbH">
+      <svg height="44" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Icon: red frame with open top-right corner + diagonal stripes -->
+        <g>
+          <!-- Left bar -->
+          <rect x="0" y="0" width="10" height="72" fill="#CC0000"/>
+          <!-- Bottom bar -->
+          <rect x="0" y="62" width="72" height="10" fill="#CC0000"/>
+          <!-- Top bar (left 2/3 only → open top-right) -->
+          <rect x="0" y="0" width="48" height="10" fill="#CC0000"/>
+          <!-- Right bar (bottom 2/3 only → open top-right) -->
+          <rect x="62" y="24" width="10" height="48" fill="#CC0000"/>
+          <!-- Black diagonal stripe (upper) -->
+          <polygon points="10,10 42,10 10,50" fill="#1A1A1A"/>
+          <!-- Red diagonal stripe (lower) -->
+          <polygon points="10,53 10,62 62,62 62,28 50,10 42,10" fill="#CC0000"/>
+        </g>
+        <!-- DIALOG wordmark -->
+        <text x="84" y="46" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="38" font-weight="800" fill="#CC0000" letter-spacing="-0.5">DIALOG</text>
+        <!-- IMMOBILIEN GMBH subline -->
+        <text x="86" y="64" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#1A1A1A" letter-spacing="3.5">IMMOBILIEN GMBH</text>
+      </svg>
     </a>
     <ul>
       <li><a href="#leistungen">Leistungen</a></li>
@@ -852,7 +879,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div style="font-family: var(--font-serif); font-size: 1.3rem; color: #FAFAF7; margin-bottom: 8px;">Dialog Immobilien GmbH</div>
+        <div style="font-family: var(--font-sans); font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; color: #CC0000; margin-bottom: 4px;">DIALOG <span style="color:#FAFAF7; font-weight:600;">IMMOBILIEN GMBH</span></div>
         <p style="color: rgba(201,196,182,0.75);">Bauträger und Projektentwickler am Bayerischen Untermain. Eigene Grundstücke, schlüsselfertige Realisierung, langfristige Begleitung.</p>
       </div>
       <div>
